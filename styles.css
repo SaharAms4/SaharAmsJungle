@@ -1,0 +1,266 @@
+/* ===== General ===== */
+body {
+    margin: 0;
+    font-family: 'Rubik', sans-serif;
+    color: #f5f0e1;
+    background-color: #0f1f0c;
+}
+
+h1 {
+    font-family: 'Metal Mania', cursive;
+    font-size: 4rem;
+    margin: 0;
+    color: #f2c94c;
+    text-shadow: 3px 3px 0 #000000;
+}
+
+/* ===== Intro screen ===== */
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.85);
+    transition: opacity 0.6s;
+}
+
+.intro-title {
+    font-size: 5rem;
+}
+
+.intro-text {
+    font-size: 1.2rem;
+    margin: 1rem 0 2rem;
+}
+
+/* added by JavaScript when the user enters the site */
+.intro.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.enter-btn {
+    font-family: 'Metal Mania', cursive;
+    font-size: 2rem;
+    padding: 12px 36px;
+    border: 3px solid #f2c94c;
+    border-radius: 10px;
+    background-color: #2d5a27;
+    color: #f5f0e1;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.enter-btn:hover {
+    background-color: #3f7d36;
+    transform: scale(1.05);
+}
+
+/* ===== The jungle scene ===== */
+/* one full screen with the forest behind; the animals are placed on it with position: absolute */
+.jungle {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35)), url("images/jungleBg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.jungle-header {
+    position: absolute;
+    top: 3%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 2;
+}
+
+.now-playing {
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0;
+    text-shadow: 1px 1px 3px #000000;
+}
+
+/* ===== Animals ===== */
+.animal {
+    position: absolute;
+    width: clamp(70px, 8vw, 115px);
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    /* every animal floats up and down a little, like it is alive */
+    animation: float 4s ease-in-out infinite;
+}
+
+.animal img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(245, 240, 225, 0.85);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.animal:hover img {
+    transform: scale(1.12);
+}
+
+/* the name shows only on hover or while the sound is playing */
+.animal-name {
+    display: block;
+    margin-top: 6px;
+    font-weight: 700;
+    color: #f5f0e1;
+    text-shadow: 1px 1px 3px #000000;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.animal:hover .animal-name,
+.animal.playing .animal-name {
+    opacity: 1;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* position of every animal in the forest (desktop) + a different float delay for each one */
+.monkey   { top: 22%; left: 10%; animation-delay: 0s; }
+.parrot   { top: 20%; left: 80%; animation-delay: 0.6s; }
+.lion     { top: 58%; left: 6%;  animation-delay: 1.2s; }
+.elephant { top: 45%; left: 25%; animation-delay: 1.8s; }
+.cat      { top: 72%; left: 28%; animation-delay: 0.3s; }
+.peacock  { top: 42%; left: 68%; animation-delay: 0.9s; }
+.dog      { top: 70%; left: 78%; animation-delay: 1.5s; }
+
+/* ===== Band poster ===== */
+.band-poster {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(110px, 11vw, 160px);
+    border: 3px solid #b3261e;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+}
+
+.band-poster img {
+    display: block;
+    width: 100%;
+}
+
+/* two invisible buttons, each one covers half of the poster */
+.band-member {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.slash {
+    left: 0;
+}
+
+.axl {
+    right: 0;
+}
+
+.band-member:hover {
+    background-color: rgba(242, 201, 76, 0.2);
+}
+
+/* ===== States added by JavaScript ===== */
+/* for a moment when an animal is clicked or its key is pressed */
+.animal.pressed img {
+    transform: scale(0.85);
+}
+
+.band-member.pressed {
+    background-color: rgba(242, 201, 76, 0.45);
+}
+
+/* stays on while the sound is playing */
+.animal.playing img {
+    box-shadow: 0 0 25px 8px #f2c94c;
+}
+
+.band-member.playing {
+    box-shadow: inset 0 0 25px 6px #f2c94c;
+}
+
+/* ===== Keys legend ===== */
+.keys-legend {
+    position: absolute;
+    bottom: 2%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1rem;
+    margin: 0;
+    padding: 0 1rem;
+    list-style: none;
+    font-size: 0.9rem;
+    text-shadow: 1px 1px 3px #000000;
+}
+
+.keys-legend span {
+    color: #f2c94c;
+    font-weight: 700;
+}
+
+/* ===== Responsive: phones (portrait) ===== */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.6rem;
+    }
+
+    .intro-title {
+        font-size: 3.2rem;
+    }
+
+    .now-playing {
+        font-size: 1rem;
+    }
+
+    /* new positions for a tall narrow screen */
+    .parrot   { top: 18%; left: 8%; }
+    .monkey   { top: 18%; left: 70%; }
+    .lion     { top: 37%; left: 4%; }
+    .peacock  { top: 37%; left: 74%; }
+    .elephant { top: 62%; left: 8%; }
+    .cat      { top: 62%; left: 72%; }
+    .dog      { top: 76%; left: 40%; }
+
+    .band-poster {
+        top: 30%;
+    }
+
+    /* phones have no keyboard, so the keys list is not needed */
+    .keys-legend {
+        display: none;
+    }
+}

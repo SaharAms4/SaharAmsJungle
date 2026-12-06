@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahar Amsalem Jungle</title>
+    <link rel="icon" type="image/jpeg" href="images/lion.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+    <link rel = "stylesheet" href = "styles.css">
+    <script src = "script.js" defer></script>
+</head>
+
+<body>
+
+<!-- Intro screen: the browser blocks sound until the user clicks something,
+     so the opening song starts when the user clicks "Enter the Jungle" -->
+<section class = "intro" id = "intro">
+    <h1 class = "intro-title">Welcome to the Jungle</h1>
+    <p class = "intro-text">Turn your volume up</p>
+    <button class = "enter-btn" id = "enter-btn">Enter the Jungle</button>
+</section>
+
+<!-- The whole jungle: one screen with the animals spread between the trees -->
+<main class = "jungle">
+
+    <header class = "jungle-header">
+        <h1>Welcome to the Jungle</h1>
+        <p class = "now-playing" id = "now-playing">Click an animal or press its key</p>
+    </header>
+
+    <!-- Every playable element keeps its key, sound and name in data-* attributes
+         (read in script.js with dataset) -->
+    <button class = "animal lion" data-key = "q" data-sound = "sounds/lion.mp3" data-name = "Lion">
+        <img src = "images/lion.jpg" alt = "close up of a male lion with a big mane">
+        <span class = "animal-name">Lion</span>
+    </button>
+
+    <button class = "animal cat" data-key = "w" data-sound = "sounds/cat.mp3" data-name = "Cat">
+        <img src = "images/cat.jpg" alt = "orange cat jumping in the air over grass">
+        <span class = "animal-name">Cat</span>
+    </button>
+
+    <button class = "animal monkey" data-key = "e" data-sound = "sounds/monkey.mp3" data-name = "Monkey">
+        <img src = "images/monkey.jpg" alt = "black monkey smiling at the camera">
+        <span class = "animal-name">Monkey</span>
+    </button>
+
+    <button class = "animal peacock" data-key = "r" data-sound = "sounds/peacock.mp3" data-name = "Peacock">
+        <img src = "images/peacock.jpg" alt = "blue peacock with open tail feathers">
+        <span class = "animal-name">Peacock</span>
+    </button>
+
+    <button class = "animal parrot" data-key = "t" data-sound = "sounds/parrot.mp3" data-name = "Parrot">
+        <img src = "images/parrot.jpg" alt = "blue and yellow parrot head">
+        <span class = "animal-name">Parrot</span>
+    </button>
+
+    <button class = "animal dog" data-key = "y" data-sound = "sounds/dog.mp3" data-name = "Dog">
+        <img src = "images/dog.jpg" alt = "golden retriever looking to the side">
+        <span class = "animal-name">Dog</span>
+    </button>
+
+    <button class = "animal elephant" data-key = "u" data-sound = "sounds/elephant.mp3" data-name = "Elephant">
+        <img src = "images/elephant.jpg" alt = "african elephant walking on a dirt road">
+        <span class = "animal-name">Elephant</span>
+    </button>
+
+    <!-- One full poster of the band. Two invisible buttons cover its halves:
+         the left half plays Slash and the right half plays Axl -->
+    <div class = "band-poster">
+        <img src = "images/gunsNRoses.jpg" alt = "Guns N' Roses poster with Slash and Axl Rose">
+        <button class = "band-member slash" data-key = "s" data-sound = "sounds/slash.mp3" data-name = "Slash" aria-label = "Slash"></button>
+        <button class = "band-member axl" data-key = "a" data-sound = "sounds/axl.mp3" data-name = "Axl Rose" aria-label = "Axl Rose"></button>
+    </div>
+
+    <!-- Filled by JavaScript: a short list of all the keys -->
+    <ul class = "keys-legend" id = "keys-legend"></ul>
+
+</main>
+
+</body>
+</html>
