@@ -1,17 +1,11 @@
 /*
  * Home Assignment 3 - Sahar Amsalem Jungle
  *
- * ELEMENT NOT LEARNED IN CLASS: dataset (data-* attributes)
- * ----------------------------------------------------------
- * In index.html every animal has its own data-key, data-sound and data-name attributes, for example:
- *     <button class="animal lion" data-key="q" data-sound="sounds/lion.mp3" data-name="Lion">
- * In JavaScript, element.dataset gives access to all the data-* attributes of an element:
- *     animal.dataset.key   -> "q"
- *     animal.dataset.sound -> "sounds/lion.mp3"
- *     animal.dataset.name  -> "Lion"
- * Because every animal "knows" its own key, sound and name, one function can play all of them,
- * and there is no need for a long switch with a case for every animal.
- * To add a new animal, you only add one button in the HTML - no change in this file.
+ * Element we didn't learn in class: dataset
+ * Every animal button in the HTML has data-key, data-sound and data-name.
+ * With element.dataset I can read these values in JavaScript (for example animal.dataset.sound).
+ * This way one function plays all the animals, and I don't need a switch with a case for each one.
+ * To add a new animal I only need to add a button in the HTML.
  */
 
 
