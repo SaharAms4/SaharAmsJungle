@@ -4,6 +4,10 @@ body {
     font-family: 'Rubik', sans-serif;
     color: #f5f0e1;
     background-color: #0f1f0c;
+    /* the jungle fills the screen and the footer stays at the bottom */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 h1 {
@@ -64,8 +68,8 @@ h1 {
 /* one full screen with the forest behind; the animals are placed on it with position: absolute */
 .jungle {
     position: relative;
-    height: 100vh;
-    min-height: 600px;
+    flex: 1;
+    min-height: 550px;
     overflow: hidden;
     background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35)), url("images/jungleBg.jpg");
     background-size: cover;
@@ -210,21 +214,30 @@ h1 {
     box-shadow: inset 0 0 25px 6px #f2c94c;
 }
 
-/* ===== Keys legend ===== */
+/* ===== Footer ===== */
+.bottom-container {
+    padding: 0.8rem 1rem;
+    text-align: center;
+    background-color: #0f1f0c;
+    border-top: 2px solid #2d5a27;
+}
+
+.copyright {
+    margin: 0.4rem 0 0;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* list of keys inside the footer */
 .keys-legend {
-    position: absolute;
-    bottom: 2%;
-    left: 0;
-    right: 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.4rem 1rem;
     margin: 0;
-    padding: 0 1rem;
+    padding: 0;
     list-style: none;
     font-size: 0.9rem;
-    text-shadow: 1px 1px 3px #000000;
 }
 
 .keys-legend span {
